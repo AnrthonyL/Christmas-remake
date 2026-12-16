@@ -1,0 +1,195 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #c90000;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    height: 100vh;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+/* SNOW GLOBE */
+
+.globe {
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, #ff9999, #ed4444);
+    border: 5px solid black;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 20px #700000;
+}
+
+/* CHRISTMAS TREE */
+
+.tree {
+    position: absolute;
+    width: 220px;
+    height: 280px;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+.layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #269653, #55cf78);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.layer1 {
+    width: 130px;
+    height: 105px;
+    top: 0;
+}
+
+.layer2 {
+    width: 180px;
+    height: 130px;
+    top: 65px;
+}
+
+.layer3 {
+    width: 220px;
+    height: 140px;
+    top: 125px;
+}
+
+.trunk {
+    position: absolute;
+    background: #79502f;
+    width: 40px;
+    height: 55px;
+    top: 235px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.star {
+    position: absolute;
+    color: yellow;
+    font-size: 32px;
+    top: -32px;
+    left: 94px;
+    z-index: 4;
+    animation: sparkle 1s infinite alternate;
+}
+
+@keyframes sparkle {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.3);
+    }
+}
+
+
+
+@keyframes fall {
+    to {
+        transform: translateY(440px);
+    }
+}
+
+
+
+.holiday-text {
+    color: white;
+    font-family: 'Great Vibes', cursive;
+    font-size: 100px;
+    text-align: center;
+    text-shadow: 4px 5px 5px #740000;
+}
+
+.holiday-text h1 {
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.holiday-text p {
+    font-family: Arial;
+    font-size: 17px;
+    margin-top: 20px;
+    letter-spacing: 3px;
+}
+
+
+
+/* MAGIC CHRISTMAS GIFT */
+
+.gift {
+    position: absolute;
+    bottom: -15px;
+    left: 145px;
+    width: 55px;
+    height: 55px;
+    cursor: pointer;
+    z-index: 12;
+}
+
+.gift-box {
+    position: absolute;
+    bottom: 0;
+    width: 55px;
+    height: 40px;
+    background: #e52b2b;
+    border: 2px solid white;
+    border-radius: 4px;
+}
+
+.gift-top {
+    position: absolute;
+    top: 5px;
+    left: -4px;
+    width: 63px;
+    height: 13px;
+    background: gold;
+    border-radius: 4px;
+    z-index: 2;
+    transition: transform .5s;
+}
+
+.gift-ribbon {
+    position: absolute;
+    width: 10px;
+    height: 40px;
+    background: gold;
+    left: 23px;
+    bottom: 0;
+    z-index: 3;
+}
+
+.gift-message {
+    position: absolute;
+    top: -40px;
+    left: 10px;
+    font-size: 30px;
+    opacity: 0;
+    transition: .5s;
+}
+
+.gift.open .gift-top {
+    transform: translateY(-25px) rotate(-15deg);
+}
+
+.gift.open .gift-message {
+    opacity: 1;
+    transform: translateY(-20px);
+}
+
